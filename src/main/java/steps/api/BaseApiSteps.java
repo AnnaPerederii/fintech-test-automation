@@ -1,7 +1,5 @@
 package steps.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import framework.ConfigurationManager;
 import utils.JsonUtils;
 
@@ -15,14 +13,7 @@ public class BaseApiSteps {
         var publicKey = ConfigurationManager.getConfiguration().publicKey();
         var secretKey = ConfigurationManager.getConfiguration().privateKey();
 
-//        var requestBodyJson = JsonUtils.objectToJsonString(requestBody);
-        String requestBodyJson;
-        try {
-            ObjectMapper objectMapper = new ObjectMapper();
-            requestBodyJson = objectMapper.writeValueAsString(requestBody);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("Failed to serialize object to JSON", e);
-        }
+        var requestBodyJson = JsonUtils.objectToJsonString(requestBody);
 
         String signature = SignatureGenerator.generateSignature(publicKey, requestBodyJson, secretKey);
 

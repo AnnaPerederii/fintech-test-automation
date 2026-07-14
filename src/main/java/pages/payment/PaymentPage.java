@@ -17,6 +17,8 @@ public class PaymentPage {
     private final SelenideElement TERMS_CHECKBOX = $x("//div[@class='TermsAndConditions_checkbox__jLPJ1 TermsAndConditions_checked__NZyIM']");
     private final SelenideElement SUBMIT_BUTTON = $x("//button[@data-testid='submit']");
 
+    private final SelenideElement SWITCH_TO_ENGLISH_BUTTON = $x("//button[@data-testid='language-switcher-eng']");
+
 
     public void waitForPaymentFormIsVisible() {
         CARD_PAYMENT_FORM.shouldBe(visible, Duration.ofSeconds(10));
@@ -30,7 +32,10 @@ public class PaymentPage {
             TERMS_CHECKBOX.shouldBe(visible).click();
         }
         SUBMIT_BUTTON.shouldBe(interactable).click();
-        SUBMIT_BUTTON.shouldBe(interactable).click();
+    }
+
+    public void switchToEnglish() {
+        SWITCH_TO_ENGLISH_BUTTON.shouldBe(interactable).click();
     }
 
 

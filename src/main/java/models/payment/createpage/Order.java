@@ -1,7 +1,11 @@
 package models.payment.createpage;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Random;
 
+import com.github.javafaker.Faker;
 import lombok.Builder;
 import lombok.Data;
 
@@ -39,23 +43,25 @@ public class Order {
 	private String fail_url;
 
 	public static Order defaultOrderDetails() {
+		var datafaker = new Faker();
+
 		return Order.builder()
-				.order_id("923bb4e6-4a5f-41ec-81fb-28eb8a152e55")
-				.amount(1020)
-				.currency("EUR")
+				.order_id(datafaker.idNumber().valid())
+				.amount(new Random().nextInt(1000, 10000))
+				.currency("USD")
 				.future_usage(FutureUsage.builder()
 						.payment_type("one-time")
 						.build())
 				.order_description("Premium package")
 				.order_items("item 1 x 10, item 2 x 30")
-				.order_date("2025-12-21 11:21:30")
-				.order_number(9)
+				.order_date(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
+				.order_number(new Random().nextInt(1, 1000))
 				.settle_interval(0)
 				.authorization_type("final")
 				.force3ds(false)
 				.google_pay_allowed_auth_methods(List.of("PAN_ONLY"))
 				.customer_date_of_birth("1988-11-21")
-				.customer_email("example@example.com")
+				.customer_email("example@test.com")
 				.customer_first_name("Nikola")
 				.customer_last_name("Tesla")
 				.customer_phone("+11234567890")
@@ -78,8 +84,8 @@ public class Order {
 						.couponCode("NY2025")
 						.partnerId("123989")
 						.build())
-				.success_url("https://merchant.example/success")
-				.fail_url("https://merchant.example/fail")
+//				.success_url("https://merchant.example/success")
+//				.fail_url("https://merchant.example/fail")
 				.build();
 	}
 }

@@ -1,4 +1,4 @@
-package models.alternativepaymentmethods.orderstatus;
+package models.cardpayments.orderstatus;
 
 import lombok.Builder;
 import lombok.Data;

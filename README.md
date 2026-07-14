@@ -18,29 +18,33 @@ inspecting the resulting order state via API.
 | Config               | Owner (aeonbits)                                |
 | Boilerplate          | Lombok                                          |
 | Utilities            | Guava                                           |
+| Test data            | Datafaker                                       |
+| Logging              | SLF4J + Logback                                 |
 
 ## Project Structure
 
 ```
 src/
 ├── main/java/
-│   ├── framework/                # ApiClient base, Configuration, LoggingFilter
+│   ├── framework/                # ApiClient base, Configuration
 │   ├── controllers/              # REST controllers (one per service area)
 │   │   ├── PaymentPageController.java
-│   │   └── AlternativePaymentMethodsController.java
+│   │   └── CardPaymentController.java
 │   ├── steps/
 │   │   ├── api/                  # API-level test steps + signature helpers
 │   │   └── ui/                   # UI-level test steps (Selenide)
 │   ├── pages/                    # Selenide page objects
+│   ├── enums/                    # Shared enums (e.g. Currency)
 │   ├── models/                   # Request / response POJOs (Lombok @Data/@Builder)
 │   │   ├── payment/createpage/
 │   │   ├── payment/deactivatepage/
-│   │   ├── alternativepaymentmethods/
+│   │   ├── cardpayments/
 │   │   └── error/
 │   └── utils/                    # JsonUtils, etc.
 ├── main/resources/
 │   ├── general.properties        # Shared, checked-in config (URLs)
-│   └── local.properties          # Secrets, git-ignored
+│   ├── local.properties          # Secrets, git-ignored
+│   └── logback.xml               # Logging configuration
 └── test/java/e2e/                # JUnit 5 end-to-end tests
 ```
 
@@ -131,5 +135,7 @@ mvn test -Dtest=PaymentPageE2ETests#createPaymentPagePayForOrderAndVerifySuccess
   never commit real API keys.
 - Signature generation for authenticated requests lives in
   `steps/api/SignatureGenerator.java`.
-- Request/response logging goes through `framework.LoggingFilter`. To see the
-  output, add an SLF4J binding (e.g. `logback-classic`) to `pom.xml`.
+- Request/response logging goes through REST Assured's `RequestLoggingFilter`
+  and `ResponseLoggingFilter` registered in `ApiClient`. Framework logs use
+  SLF4J with a Logback backend; console pattern and levels are configured in
+  `src/main/resources/logback.xml`.

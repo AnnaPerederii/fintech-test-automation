@@ -19,8 +19,17 @@ public interface Configuration extends Config {
     @Config.Key("payment.page.url")
     String paymentPageUrl();
 
-    @Config.Key("gate.solidgate.url")
-    String gateSolidgateUrl();
+    @Config.Key("pay.solidgate.url")
+    String paySolidgateUrl();
+
+    @Config.Key("browser.name")
+    String browserName();
+
+    @Config.Key("browser.version")
+    String browserVersion();
+
+    @Config.Key("headless")
+    boolean headless();
 
 }
 
